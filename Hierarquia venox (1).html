@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIDADE GRANDE - Hierarquia PRO</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0f1428 100%);
+        color: #e0e0e0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 20px;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* Efeito de partículas de fundo */
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+            radial-gradient(2px 2px at 20px 30px, #00ff00, rgba(0, 255, 0, 0.2)),
+            radial-gradient(2px 2px at 60px 70px, #00ff00, rgba(0, 255, 0, 0.1)),
+            radial-gradient(1px 1px at 50px 50px, #00ff00, rgba(0, 255, 0, 0.15));
+        background-repeat: repeat;
+        background-size: 200px 200px;
+        pointer-events: none;
+        opacity: 0.3;
+        z-index: 1;
+    }
+
+    .content-wrapper {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .header-section {
+        text-align: center;
+        margin-bottom: 40px;
+        animation: fadeInDown 0.8s ease-out;
+    }
+
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .logo-container {
+        margin-bottom: 25px;
+        animation: scaleIn 0.8s ease-out;
+    }
+
+    @keyframes scaleIn {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .logo-container img {
+        width: 120px;
+        height: 120px;
+        filter: drop-shadow(0 0 20px rgba(0, 255, 0, 0.6));
+        transition: all 0.3s ease;
+    }
+
+    .logo-container img:hover {
+        transform: scale(1.1) rotate(5deg);
+        filter: drop-shadow(0 0 30px rgba(0, 255, 0, 0.9));
+    }
+
+    .titulo-topo {
+        font-size: 3.5rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        letter-spacing: 4px;
+        background: linear-gradient(135deg, #00ff00 0%, #00dd00 50%, #00bb00 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        filter: drop-shadow(0 0 15px rgba(0, 255, 0, 0.4));
+    }
+
+    .tagline {
+        font-size: 1.2rem;
+        color: #00ff00;
+        font-weight: 300;
+        letter-spacing: 2px;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        opacity: 0.9;
+        animation: fadeIn 1s ease-out 0.3s both;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .divider {
+        width: 200px;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, #00ff00, transparent);
+        margin: 15px auto 0;
+        animation: expandWidth 0.8s ease-out 0.5s both;
+    }
+
+    @keyframes expandWidth {
+        from {
+            width: 0;
+        }
+        to {
+            width: 200px;
+        }
+    }
+
+    .container {
+        width: 100%;
+        max-width: 950px;
+        background: linear-gradient(135deg, rgba(15, 20, 40, 0.95) 0%, rgba(20, 25, 50, 0.95) 100%);
+        padding: 45px;
+        border-radius: 15px;
+        border: 2px solid #00ff00;
+        box-shadow: 
+            0 0 30px rgba(0, 255, 0, 0.3),
+            inset 0 0 30px rgba(0, 255, 0, 0.05),
+            0 20px 60px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+        animation: slideUp 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .selector-group {
+        margin-bottom: 28px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 12px;
+        font-weight: 700;
+        color: #00ff00;
+        font-size: 0.95rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    select {
+        width: 100%;
+        padding: 14px 18px;
+        background: rgba(10, 15, 30, 0.8);
+        color: #00ff00;
+        border: 2px solid #00ff00;
+        border-radius: 8px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 1rem;
+        font-weight: 500;
+        outline: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    select:hover {
+        background: rgba(10, 15, 30, 0.95);
+        border-color: #00ff00;
+        box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+    }
+
+    select:focus {
+        background: rgba(10, 15, 30, 0.98);
+        border-color: #00ff00;
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.6), inset 0 0 10px rgba(0, 255, 0, 0.1);
+    }
+
+    select option {
+        background: #0a0e27;
+        color: #00ff00;
+        padding: 10px;
+    }
+
+    textarea {
+        width: 100%;
+        height: 160px;
+        background: rgba(10, 15, 30, 0.8);
+        color: #00ff00;
+        border: 2px solid #00ff00;
+        border-radius: 8px;
+        padding: 14px 18px;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.95rem;
+        outline: none;
+        margin-bottom: 22px;
+        resize: vertical;
+        transition: all 0.3s ease;
+    }
+
+    textarea:hover {
+        background: rgba(10, 15, 30, 0.95);
+        box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+    }
+
+    textarea:focus {
+        background: rgba(10, 15, 30, 0.98);
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.6), inset 0 0 10px rgba(0, 255, 0, 0.1);
+    }
+
+    textarea::placeholder {
+        color: #00aa00;
+        opacity: 0.7;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 28px;
+    }
+
+    button {
+        flex: 1;
+        padding: 16px 24px;
+        background: linear-gradient(135deg, #00ff00 0%, #00dd00 100%);
+        border: 2px solid #00ff00;
+        color: #000;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.4);
+        position: relative;
+        overflow: hidden;
+    }
+
+    button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.2);
+        transition: left 0.3s ease;
+    }
+
+    button:hover::before {
+        left: 100%;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 30px rgba(0, 255, 0, 0.7), 0 10px 25px rgba(0, 255, 0, 0.3);
+    }
+
+    button:active {
+        transform: translateY(-1px);
+        box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+    }
+
+    #btnCopy {
+        background: linear-gradient(135deg, #00bb00 0%, #009900 100%);
+        border-color: #00bb00;
+    }
+
+    #btnCopy:hover {
+        box-shadow: 0 0 30px rgba(0, 187, 0, 0.7), 0 10px 25px rgba(0, 187, 0, 0.3);
+    }
+
+    pre {
+        background: rgba(5, 10, 20, 0.9);
+        padding: 28px;
+        border-radius: 10px;
+        margin-top: 0;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        border: 2px solid #00ff00;
+        border-left: 5px solid #00ff00;
+        color: #00ff00;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 0.9rem;
+        line-height: 1.8;
+        max-height: 500px;
+        overflow-y: auto;
+        box-shadow: 
+            0 0 20px rgba(0, 255, 0, 0.2),
+            inset 0 0 20px rgba(0, 255, 0, 0.05);
+    }
+
+    pre::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    pre::-webkit-scrollbar-track {
+        background: rgba(10, 15, 30, 0.5);
+        border-radius: 5px;
+    }
+
+    pre::-webkit-scrollbar-thumb {
+        background: #00ff00;
+        border-radius: 5px;
+        box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+    }
+
+    pre::-webkit-scrollbar-thumb:hover {
+        background: #00dd00;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+        .titulo-topo {
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-size: 1rem;
+        }
+
+        .logo-container img {
+            width: 100px;
+            height: 100px;
+        }
+
+        .container {
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .btn-group {
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        button {
+            padding: 14px 20px;
+            font-size: 0.9rem;
+        }
+
+        pre {
+            font-size: 0.85rem;
+            padding: 20px;
+            max-height: 400px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .titulo-topo {
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+        }
+
+        .logo-container img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .container {
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        label {
+            font-size: 0.85rem;
+        }
+
+        select, textarea, button {
+            font-size: 0.9rem;
+            padding: 12px;
+        }
+
+        textarea {
+            height: 120px;
+        }
+
+        pre {
+            font-size: 0.8rem;
+            padding: 15px;
+            max-height: 350px;
+        }
+
+        .divider {
+            width: 150px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="content-wrapper">
+    <div class="header-section">
+        <div class="logo-container">
+            <img src="https://files.manuscdn.com/user_upload_by_module/session_file/310419663031904664/atKumIdDNNRBvkxy.png" alt="Cidade Grande Logo">
+        </div>
+        <h1 class="titulo-topo">CIDADE GRANDE</h1>
+        <p class="tagline">Seja Gente Boa</p>
+        <div class="divider"></div>
+    </div>
+
+    <div class="container">
+        <div class="selector-group">
+            <label>SELECIONE A EQUIPE:</label>
+            <select id="equipe">
+                <option value="REC">REC</option>
+                <option value="AZA">AZA</option>
+                <option value="AZB">AZB</option>
+                <option value="AZO">AZO</option>
+                <option value="TKTs">TKTs</option>
+                <option value="DC">DC</option>
+                <option value="EVT">𝑬𝒗𝑻</option>
+                <option value="ENT">EnT</option>
+                <option value="RES">Res</option>
+                <option value="FST">FsT</option>
+                <option value="CHA">CHA</option>
+                <option value="CHB">CHB</option>
+                <option value="CHO">CHO</option>
+                <option value="FXF">FxF</option>
+                <option value="MT">MT</option>
+                <option value="AC">AC</option>
+                <option value="WSC">WSC</option>
+                <option value="WSV">WSV</option>
+                <option value="WSD">WSD</option>
+                <option value="WST">WST</option>
+            </select>
+        </div>
+
+        <textarea id="input" placeholder="Cole o JSON aqui..."></textarea>
+        
+        <div class="btn-group">
+            <button onclick="gerar()">Gerar Hierarquia</button>
+            <button id="btnCopy" onclick="copiar()">Copiar</button>
+        </div>
+
+        <pre id="output"></pre>
+    </div>
+</div>
+
+<script>
+const baseHierarchy = [
+    { id: "MASTER", label: "MASTER", emoji: "👑" },
+    { id: "ADM", label: "ADM", emoji: "⚖️" },
+    { id: "RESP", label: "RESP.REC", emoji: "🎖️" },
+    { id: "AUX", label: "AUX.REC", emoji: "🛡️" },
+    { id: "LID", label: "LID.REC", emoji: "🔥" },
+    { id: "SUB", label: "SUB.REC", emoji: "🔹" },
+    { id: "REC", label: "REC", emoji: "⚔️" },
+    { id: "RECT", label: "REC-T", emoji: "🤝" }
+];
+
+function normalizar(texto){
+    if(!texto) return "";
+    return texto.normalize("NFKD").replace(/[̀-ͯ]/g, "").toUpperCase();
+}
+
+function detectarCargo(nick) {
+    const n = normalizar(nick);
+    if(n.includes("MASTER") || n.includes("DONO")) return "MASTER";
+    if(n.includes("ADM")) return "ADM";
+    if(n.includes("RESP")) return "RESP";
+    if(n.includes("AUX")) return "AUX";
+    if(n.includes("LID")) return "LID";
+    if(n.includes("SUB")) return "SUB";
+    if(n.includes("RECT") || n.includes("-T")) return "RECT";
+    return "REC";
+}
+
+function gerar() {
+    const sigla = document.getElementById("equipe").value;
+    const raw = document.getElementById("input").value;
+    let data;
+
+    try {
+        data = JSON.parse(raw.replace(/,\s*([\]}])/g, '$1'));
+    } catch(e) {
+        document.getElementById("output").innerText = ">> ERRO: JSON INVÁLIDO.";
+        return;
+    }
+
+    const grupos = {};
+    baseHierarchy.forEach(h => grupos[h.id] = []);
+
+    data.forEach(item => {
+        let nick = item.member?.nick || item.nick || "";
+        let id = item.member?.user?.id || item.user?.id || item.id;
+        if(id) {
+            const cargoDetectado = detectarCargo(nick);
+            grupos[cargoDetectado].push(`<@${id}>`);
+        }
+    });
+
+    let totalGeral = 0;
+    let txt = "👑 **HIERARQUIA ** 👑\n━━━━━━━━━━━━━━━━━━━━\n\n";
+
+    baseHierarchy.forEach(h => {
+        const lista = grupos[h.id];
+        const qtd = lista.length;
+        totalGeral += qtd;
+
+        // Troca "REC" pela sigla selecionada
+        let labelFinal = h.label.replace("REC", sigla);
+        
+        txt += `**${labelFinal} (${qtd}) ${h.emoji}**\n`;
+        if(qtd > 0) {
+            txt += lista.join("\n") + "\n";
+        }
+        txt += "\n";
+    });
+
+    const agora = new Date();
+    const dataF = agora.toLocaleDateString("pt-BR");
+    const horaF = agora.toLocaleTimeString("pt-BR", { hour: '2-digit', minute: '2-digit' });
+
+    txt += "━━━━━━━━━━━━━━━━━━━━\n";
+    txt += `📊 **Estatísticas:**\n`;
+    txt += `**Total: ${totalGeral} Membros**\n`;
+    txt += `**Ultima Atualização: ${dataF} - ${horaF}**`;
+
+    document.getElementById("output").innerText = txt;
+}
+
+function copiar() {
+    const text = document.getElementById("output").innerText;
+    if(!text) return;
+    navigator.clipboard.writeText(text);
+    const btn = document.getElementById("btnCopy");
+    btn.innerText = "COPIADO!";
+    setTimeout(() => btn.innerText = "COPIAR", 2000);
+}
+</script>
+</body>
+</html>
